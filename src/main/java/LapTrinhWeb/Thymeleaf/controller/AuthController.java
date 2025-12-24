@@ -80,6 +80,14 @@ public class AuthController {
         return "admin-home";
     }
 
+    @GetMapping("/chat")
+    public String chatPage(Model model) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        model.addAttribute("username", authentication.getName());
+        model.addAttribute("pageTitle", "Chat Hỗ Trợ");
+        return "chat";
+    }
+
     @PostMapping("/admin/promote/{userId}")
     public String promoteToAdmin(@PathVariable Long userId) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();

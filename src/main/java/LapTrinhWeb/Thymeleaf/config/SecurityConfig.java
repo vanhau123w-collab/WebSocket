@@ -50,9 +50,9 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(authz -> authz
-                .requestMatchers("/login", "/register", "/h2-console/**", "/graphql-tester", "/api/auth/**").permitAll()
-                .requestMatchers("/user-home", "/products", "/users").hasRole("USER")
-                .requestMatchers("/admin-home", "/categories").hasRole("ADMIN")
+                .requestMatchers("/login", "/register", "/h2-console/**", "/graphql-tester", "/api/auth/**", "/ws/**", "/chat").permitAll()
+                .requestMatchers("/user-home", "/products", "/users", "/categories").hasAnyRole("USER", "ADMIN")
+                .requestMatchers("/admin-home").hasRole("ADMIN")
                 .requestMatchers("/api/**").authenticated()
                 .anyRequest().authenticated()
             )
